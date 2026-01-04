@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIRMA açaí | Delivery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font-family:'Poppins', sans-serif; background:#f0e6f6; color:#333; }
+    header { background: linear-gradient(135deg, #6a1b9a, #ab47bc); color:#fff; padding:40px 20px; text-align:center; position:relative; }
+    header h1 { margin:0; font-size:2.8em; text-shadow:2px 2px rgba(0,0,0,0.2); }
+    header p { margin-top:10px; font-size:1.2em; }
+    .container { max-width:1000px; margin:auto; padding:20px; }
+    .cardapio { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; }
+    .item { background:#fff; border-radius:15px; padding:20px; box-shadow:0 8px 20px rgba(0,0,0,0.12); transition: transform 0.3s, box-shadow 0.3s, background 0.3s; cursor:pointer; }
+    .item:hover { transform:translateY(-5px); box-shadow:0 12px 25px rgba(0,0,0,0.2); background: #fce4fd; }
+    .item h3 { margin-top:0; color:#6a1b9a; font-size:1.3em; }
+    .item input[type=number] { width:60px; padding:5px; margin-left:10px; border-radius:5px; border:1px solid #ccc; }
+    .item label { font-weight:bold; }
+    .btn { display:inline-block; margin-top:15px; padding:12px 20px; background:#25d366; color:#fff; text-decoration:none; border-radius:30px; font-weight:bold; text-align:center; transition:background 0.3s, transform 0.2s; }
+    .btn:hover { background:#1ebe57; transform:scale(1.05); }
+    .info { background:#fff; border-radius:15px; padding:20px; margin-top:30px; box-shadow:0 8px 20px rgba(0,0,0,0.12); }
+    .address-input { width:100%; padding:12px; margin-bottom:20px; border-radius:10px; border:2px solid #6a1b9a; font-size:1em; outline:none; transition:border 0.3s, box-shadow 0.3s; }
+    .address-input:focus { border:2px solid #ab47bc; box-shadow:0 0 15px rgba(171, 71, 188,0.5); }
+    footer { text-align:center; padding:20px; font-size:0.9em; color:#777; }
+    #resumo { background:#fff; padding:15px; border-radius:10px; box-shadow:0 4px 20px rgba(0,0,0,0.15); margin-top:20px; animation:fadeIn 0.5s ease-in-out; }
+    #resumo h3 { text-align:center; color:#6a1b9a; }
+    #resumo ul { list-style:none; padding-left:0; margin-bottom:10px; }
+    #resumo li { padding:8px 10px; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:center; }
+    #resumo li:last-child { border-bottom:none; }
+    #resumo li span.qtd { background: #ab47bc; color:#fff; border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center; font-weight:bold; margin-right:10px; }
+    #resumo li span.nome { flex:1; font-weight:600; }
+    #resumo li span.preco { font-weight:bold; color:#6a1b9a; }
+    #totalPedido { text-align:right; font-weight:bold; font-size:1.1em; color:#ab47bc; }
+    @keyframes fadeIn { 0% {opacity:0; transform:translateY(10px);} 100% {opacity:1; transform:translateY(0);} }
+    .icon { margin-right:5px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🍧 FIRMA açaí</h1>
+  <strong style="display:block; margin-top:6px; letter-spacing:1px;">Açaí de Garrafa 500 ml</strong>
+  <p>Peça pelo WhatsApp de forma rápida e prática!</p>
+</header>
+
+<div class="container">
+  <label for="endereco">📍 Endereço de entrega:</label>
+  <input type="text" id="endereco" class="address-input" placeholder="Digite seu endereço completo">
+
+  <div class="cardapio">
+    <div class="item" onclick="atualizarResumo()">
+      <h3>🍌 Açaí com Banana e Leite Condensado (500 ml) - R$ 19,99</h3>
+      <label>Quantidade:</label> <input type="number" id="qtd1" min="0" value="0" onchange="atualizarResumo()">
+    </div>
+    <div class="item" onclick="atualizarResumo()">
+      <h3>🍫 Açaí com Banana, Nutella e Paçoca (500 ml) - R$ 24,99</h3>
+      <label>Quantidade:</label> <input type="number" id="qtd2" min="0" value="0" onchange="atualizarResumo()">
+    </div>
+    <div class="item" onclick="atualizarResumo()">
+      <h3>🥜 Açaí com Banana, Leite Condensado e Paçoca (500 ml) - R$ 22,99</h3>
+      <label>Quantidade:</label> <input type="number" id="qtd3" min="0" value="0" onchange="atualizarResumo()">
+    </div>
+    <div class="item" onclick="atualizarResumo()">
+      <h3>🍦 Sorvete de Creme com Leite Condensado, Nutella e Paçoca - R$ 19,99</h3>
+      <label>Quantidade:</label> <input type="number" id="qtd4" min="0" value="0" onchange="atualizarResumo()">
+    </div>
+  </div>
+
+  <div id="resumo">
+    <h3>📝 Resumo do Pedido</h3>
+    <ul id="listaResumo"></ul>
+    <p id="totalPedido">Total: R$ 0,00</p>
+    <a class="btn" href="#" onclick="enviarPedido()">📲 Enviar Pedido pelo WhatsApp</a>
+  </div>
+
+  <div class="info">
+    <h3>📋 Informações do Pedido</h3>
+    <p><strong>💳 Formas de pagamento:</strong> Pix ou Dinheiro</p>
+    <p><strong>🔥 Promoção:</strong> Na compra de 3 unidades, a entrega é <strong>GRÁTIS</strong> 🚚💜</p>
+  </div>
+</div>
+
+<script>
+  function atualizarResumo(){
+    var produtos=[
+      {nome:'Açaí com Banana e Leite Condensado', preco:19.99, qtd:parseInt(document.getElementById('qtd1').value)},
+      {nome:'Açaí com Banana, Nutella e Paçoca', preco:24.99, qtd:parseInt(document.getElementById('qtd2').value)},
+      {nome:'Açaí com Banana, Leite Condensado e Paçoca', preco:22.99, qtd:parseInt(document.getElementById('qtd3').value)},
+      {nome:'Sorvete de Creme com Leite Condensado, Nutella e Paçoca', preco:19.99, qtd:parseInt(document.getElementById('qtd4').value)}
+    ];
+    var lista=document.getElementById('listaResumo');
+    var total=0;
+    lista.innerHTML='';
+    produtos.forEach(p=>{
+      if(p.qtd>0){
+        total += p.qtd*p.preco;
+        lista.innerHTML+=`<li><span class='qtd'>${p.qtd}</span><span class='nome'>${p.nome}</span><span class='preco'>R$ ${p.preco.toFixed(2)}</span></li>`;
+      }
+    });
+    document.getElementById('totalPedido').innerText=`Total: R$ ${total.toFixed(2)}`;
+  }
+
+  function enviarPedido(){
+    var endereco=document.getElementById('endereco').value;
+    if(!endereco){alert('Por favor, informe seu endereço de entrega.'); return;}
+    var produtos=[
+      {nome:'Açaí com Banana e Leite Condensado', preco:19.99, qtd:parseInt(document.getElementById('qtd1').value)},
+      {nome:'Açaí com Banana, Nutella e Paçoca', preco:24.99, qtd:parseInt(document.getElementById('qtd2').value)},
+      {nome:'Açaí com Banana, Leite Condensado e Paçoca', preco:22.99, qtd:parseInt(document.getElementById('qtd3').value)},
+      {nome:'Sorvete de Creme com Leite Condensado, Nutella e Paçoca', preco:19.99, qtd:parseInt(document.getElementById('qtd4').value)}
+    ];
+    var msg=`Olá! Gostaria de fazer um pedido na FIRMA açaí.%0A%0A`;
+    var total=0;
+    produtos.forEach(p=>{
+      if(p.qtd>0){ total += p.qtd*p.preco; msg+=`🍧 ${p.nome} - Quantidade: ${p.qtd} - R$ ${p.preco.toFixed(2)}%0A`;}
+    });
+    msg+=`%0ATotal: R$ ${total.toFixed(2)}%0A📍 Endereço completo: ${endereco}%0A💳 Forma de pagamento: Pix ou Dinheiro%0A🔥 Promoção: Comprando 3 unidades, a entrega é GRÁTIS!`;
+    window.open('https://wa.me/5567996311878?text='+msg,'_blank');
+  }
+</script>
+
+<footer>
+  <p>💜 FIRMA açaí — Energia que chega até você</p>
+</footer>
+
+</body>
+</html>
